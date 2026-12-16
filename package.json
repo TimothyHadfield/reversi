@@ -1,0 +1,1 @@
+{ "name": "reversi", "private": true, "type": "module", "scripts": { "test": "node --test tests/rules.test.mjs tests/engine.test.mjs", "arena": "node tests/arena.mjs", "mutation": "node tools/mutation-check.mjs", "pwa": "node tools/pwa-check.mjs" } }

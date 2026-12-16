@@ -1,0 +1,10 @@
+* text=auto
+js/fx.js -text
+js/profile.js -text
+js/pwa.js -text
+css/profile.css -text
+sw.js -text
+tools/make-icons.mjs -text
+tools/pwa-check.mjs -text
+tools/challenge-check.mjs -text
+*.png binary
