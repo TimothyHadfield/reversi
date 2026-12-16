@@ -1,4 +1,8 @@
 # Reversi: chat log (one entry per session, newest first)
 
 ## 2026-12-15: first build (new-games wave)
-- Repo and handoff files created. Build under way.
+- Brief: a new catalog site, Reversi, in the house look; computers measured; live numbers; exact endgame. Tim's ask: "expanding our game catelog".
+- Built and pushed in one evening: rules (8×8 and 6×6), 2 players or vs computer, four measured levels, live numbers with exact endgame (15 empty on 8×8, 16 on 6×6), review, Levels tab, game log and challenge games. Live as build 1, commit `fa801a7`.
+- A helper wrote the engine, its tests, the arena and `docs/ai-strength.md` while the page was written; `tests/rules.test.mjs` and `tests/exact.test.mjs` check the two halves against each other with no shared code.
+- Checks: `npm test` 19 pass; rules mutation check 9 of 9; challenge check all ok; phone and laptop screenshots, local and live.
+- Cut: online rooms. Not verified and decisions for Tim: see `progress.md`.
