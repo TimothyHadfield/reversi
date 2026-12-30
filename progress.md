@@ -3,6 +3,7 @@
 ## START HERE
 Built 2026-12-15 in the new-games wave by one builder (plus one helper for the engine). **Live, build 1** (Settings shows "Build 1"); code commit `fa801a7`.
 
+- **2026-12-30, build 4:** profile kit 2.4.0, files swapped only (games between friends aren't wired here, so that part stays off).
 - **2026-12-30, build 3 (new-user test):** New game / Quit asks first once a move has been played (the profile kit's `confirmQuit("g", { always })`, same box as a challenge game: "Quit this game?" Keep playing / Quit); not before the first move. The phone's Back closes Rules, the result and My stats (profile kit 2.3.0, `Profile.backStep` in `openSheet`/`closeSheet`). A message still on screen goes away when a sheet opens. Test: `node tests/back-ui.mjs` (WebKit phone + Chrome laptop).
 - Live: https://timothyhadfield.github.io/reversi/ (repo TimothyHadfield/reversi, Pages from main / root)
 - Tim's intent: `direction.md`. Computers (what perfect means, method, sources, results): `docs/ai-strength.md`.
