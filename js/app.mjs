@@ -203,7 +203,7 @@ async function runReview() {
 function renderSetup() {
   const lv = STRENGTH.ratings || {}, comp = settings.vs === "computer";
   $("#v-play").innerHTML = `<div class="setup">
-    <div class="hero"><span class="di w" style="width:30px;height:30px;border-radius:50%"></span><h1>REVERSI</h1><span class="di b" style="width:30px;height:30px;border-radius:50%"></span></div>
+    <div class="hero"><a class="hub" href="../" aria-label="All games"><img src="icon.svg" alt=""></a><span class="di w" style="width:30px;height:30px;border-radius:50%"></span><h1>REVERSI</h1><span class="di b" style="width:30px;height:30px;border-radius:50%"></span></div>
     <div class="lbl-row"><span class="label">Board</span></div>
     <div class="seg"><button data-size="8" aria-pressed="${settings.size === 8}">8 × 8</button><button data-size="6" aria-pressed="${settings.size === 6}">6 × 6</button></div>
     <div class="lbl-row"><span class="label">Against</span></div>
@@ -269,7 +269,7 @@ function renderGame() {
   logSync();
   const over = G.pos.over, chal = isChal();
   $("#v-play").innerHTML = `<div class="game">
-    <div class="sides">${sidesHTML()}</div>
+    <div class="sides"><a class="hub" href="../" aria-label="All games"><img src="icon.svg" alt=""></a>${sidesHTML()}</div>
     <div class="status"></div>
     <div class="boardwrap">${boardHTML()}</div>
     <div class="numline"></div>

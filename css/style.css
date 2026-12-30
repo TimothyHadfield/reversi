@@ -182,3 +182,11 @@ table.nums td b { color: var(--accent-warm); }
 .ranks li.win { background: rgba(240,179,84,.14); }
 .ranks b { font-size: 17px; }
 @media (min-width: 900px) { .sheet-back { align-items: center; } .bsheet { border-radius: 16px; max-width: 460px; } }
+/* the game's icon at the top left: opens the menu of all games (on a laptop the tab bar has it) */
+.hub { position: relative; flex: none; display: block; width: 26px; height: 26px; }
+.hub img, .hero .hub img { display: block; width: 26px; height: 26px; border-radius: 6px; }
+.hub::after { content: ""; position: absolute; inset: -8px -10px -8px -8px; }
+.hero { position: relative; } .hero .hub { position: absolute; left: 0; top: 50%; margin-top: -13px; }
+@media (max-width: 899px) { .sides { grid-template-columns: 26px minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
+@media (max-width: 380px) { .side { padding: 5px 6px; column-gap: 4px; } .side b { min-width: 28px; } }
+@media (min-width: 900px) { .hub { display: none; } }
