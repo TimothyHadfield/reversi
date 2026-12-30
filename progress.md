@@ -14,6 +14,7 @@ Built 2026-12-15 in the new-games wave by one builder (plus one helper for the e
 - **Live numbers** (Settings switch, off in challenge games): on every square you can play, Expert's number for that move. Exact = solid green / yellow / red (win / draw / lose) with the proven final disc difference; estimate = outlined. Moves and "safe" (stable, a sound lower bound) counts per side. On a laptop a list of every move sits beside the board.
 - **Review** after a game: the five costliest moves by Expert's judgement, and the exact discs given up in the solved part.
 - **Levels tab**: the measured table, the exact-endgame limits, "Is it perfect?" (no).
+- **2026-12-30: game-pwa kit 1.5.0** (build 2): the "New version" check no longer fires on a deploy that didn't happen. A newer server date is only a hint now; the live files must really differ (`js/pwa.js`, `sw.js`, `tools/pwa-check.mjs` copied unchanged).
 - **Game log + challenge games** via the `_profile` kit (game id `reversi`). PWA kit, sound and motion kit, house look.
 
 ## Numbers (2026-12-15, `node tests/arena.mjs --games 100 --topgames 20`, 8×8, random 4-move openings played with both colours)
