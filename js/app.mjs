@@ -321,13 +321,16 @@ function renderSettings() {
 }
 
 // ------------------------------------------------------------------ sheets, pop-ups, toast
+let sheetDone = null;   // the phone's Back closes the sheet (profile kit's backStep)
 function openSheet(html) {
   closeSheet();
+  const t = $(".toast"); if (t) t.remove();   // a message about the last move would sit on the sheet's buttons
   const b = document.createElement("div"); b.className = "sheet-back"; b.innerHTML = `<div class="bsheet" role="dialog" aria-modal="true">${html}</div>`;
   b.addEventListener("click", (e) => { if (e.target === b) closeSheet(); });
   document.body.appendChild(b);
+  if (Profile && Profile.backStep) sheetDone = Profile.backStep(closeSheet);
 }
-function closeSheet() { const b = $(".sheet-back"); if (b) b.remove(); }
+function closeSheet() { const b = $(".sheet-back"); if (b) b.remove(); if (sheetDone) { const d = sheetDone; sheetDone = null; d(); } }
 let popEl = null;
 function closePop() { if (popEl) { popEl.remove(); popEl = null; } }
 function openPop(btn, text) {
@@ -376,7 +379,7 @@ document.addEventListener("click", (e) => {
   else if (a === "results") showResults();
   else if (a === "review") runReview();
   else if (a === "undo") undo();
-  else if (a === "quit") { if (Profile && G && Profile.openGame && (Profile.openGame("g") || {}).c) Profile.confirmQuit("g").then((y) => { if (y) quitGame(); }); else quitGame(); }
+  else if (a === "quit") { const g = G; if (Profile && G) Profile.confirmQuit("g", { always: G.hist.length > 0 }).then((y) => { if (y && G === g) quitGame(); }); else quitGame(); }
 });
 document.addEventListener("change", (e) => { if (e.target.id === "setNumbers") { settings.numbers = e.target.checked; saveSettings(); } });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closePop(); closeSheet(); } });
