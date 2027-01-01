@@ -1,5 +1,7 @@
 # Reversi: chat log (one entry per session, newest first)
 
+## 2027-01-01: kit rollout, build 8 (builder): profile 2.5.2 and fx 1.0.4 swapped in; 19 unit tests pass, page and My stats open without errors at 393 and 1440 (headless).
+
 ## 2026-12-30: new-user test fixes, build 3 (builder, manager brief)
 - Found by the tester: one tap on New game threw away a running game; Back with Rules or My stats open left the site; "Medium has no move" once stayed on the result.
 - Fixed as in `progress.md`; `tests/back-ui.mjs` failed on the old code and passes now.
